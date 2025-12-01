@@ -1,0 +1,100 @@
+<h1 style="text-align:center; margin-bottom: 20px;">Invoice Page</h1>
+
+<div style="display: flex; justify-content: center; margin-top: 30px;">
+  <div style="border: 1px solid #000; padding: 20px; width: 600px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <div>
+        Customer Email: <b><%= @purchase.customer_email %></b>
+    </div>
+    <div>
+        <%= link_to "View All Purchases", purchases_path(customer_email: @purchase.customer_email) %>
+    </div>
+    </div>
+
+    <table style="width:100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid; padding: 8px;">Product ID</th>
+                <th style="border: 1px solid; padding: 8px;">Unit Price</th>
+                <th style="border: 1px solid; padding: 8px;">Quantity</th>
+                <th style="border: 1px solid; padding: 8px;">Purchase Price</th>
+                <th style="border: 1px solid; padding: 8px;">Tax (%)</th>
+                <th style="border: 1px solid; padding: 8px;">Total Tax</th>
+                <th style="border: 1px solid; padding: 8px;">Total Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @purchase.purchase_items.each do |item| %>
+                <tr style="text-align: center;">
+                    <td style="border: 1px solid; padding: 8px;"><%= item.product.product_id %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= number_with_precision(item.unit_price, precision: 2) %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= item.quantity %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= number_with_precision(item.total_price, precision: 2) %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= number_with_precision(item.tax_percent, precision: 2) %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= number_with_precision(item.total_tax, precision: 2) %></td>
+                    <td style="border: 1px solid; padding: 8px;"><%= number_with_precision(item.total_price + item.total_tax, precision: 2) %></td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+
+    <table style="width:100%; margin-top: 20px; text-align: right;">
+        <tbody>
+            <tr>
+                <td>Total Price without Tax</td>
+                <td><%= number_with_precision(@purchase.subtotal, precision: 2) %></td>
+            </tr>
+            <tr>
+                <td>Total Tax Payable</td>
+                <td><%= number_with_precision(@purchase.tax_total, precision: 2) %></td>
+            </tr>
+            <tr>
+                <td>Net Price of Purchased Items</td>
+                <td><%= number_with_precision(@purchase.grand_total, precision: 2) %></td>
+            </tr>
+            <tr>
+                <td>Rounded down value of Net Price of Purchased Items</td>
+                <td><%= number_with_precision(@purchase.grand_total.floor, precision: 2) %></td>
+            </tr>
+            <tr>
+                <td>Amount paid by customer</td>
+                <td><%= number_with_precision(@purchase.paid_amount, precision: 2) %></td>
+            </tr>
+            <tr>
+                <td>Balance Payable Amount</td>
+                <td><%= number_with_precision(@purchase.balance_amount, precision: 2) %></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr style="margin: 20px 0; border-top: 1px solid #000;">
+
+
+    <h3 style="text-align: center;">Balance Denominations</h3>
+
+    <table style="width:100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid; padding: 8px;">Denomination</th>
+                <th style="border: 1px solid; padding: 8px;">Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @purchase.calculate_change.each do |den, cnt| %>
+            <tr style="text-align: center;">
+                <td style="border: 1px solid; padding: 8px;"><%= den %></td>
+                <td style="border: 1px solid; padding: 8px;"><%= cnt %></td>
+            </tr>
+            <% end %>
+
+            <% if @purchase.calculate_change.empty? %>
+            <tr>
+                <td colspan="2" style="text-align:center; padding:10px;">No change to return</td>
+            </tr>
+            <% end %>
+    </tbody>
+    </table>
+
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<h1 style="text-align:center;">All Purchases</h1>
+
+<div style="display: flex; justify-content: center; margin-top: 30px;">
+  <div style="width: 800px;">
+
+    <% @purchases.each do |purchase| %>
+      <div style="border: 1px solid #000; padding: 15px; margin-bottom: 30px; border-radius: 5px;">
+        <h3>Customer: <%= purchase.customer_email %></h3>
+
+        <!-- Purchased Items Table -->
+        <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%;">
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price per unit</th>
+            <th>Tax %</th>
+            <th>Total</th>
+          </tr>
+          <% purchase.purchase_items.each do |item| %>
+            <tr>
+              <td><%= item.product.name %></td>
+              <td><%= item.quantity %></td>
+              <td><%= number_to_currency(item.product.price_per_unit) %></td>
+              <td><%= item.product.tax_percentage %></td>
+              <td>
+                <%= number_to_currency(item.product.price_per_unit * item.quantity * (1 + item.product.tax_percentage / 100.0)) %>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+
+        <div style="margin-top: 15px;">
+          <table border="0" cellpadding="5" style="width: 100%;">
+            <tr>
+              <td>Total Price (without tax)</td>
+              <td><%= number_to_currency(purchase.subtotal) %></td>
+            </tr>
+            <tr>
+              <td>Tax Amount</td>
+              <td><%= number_to_currency(purchase.tax_total) %></td>
+            </tr>
+            <tr>
+              <td>Total Price (with tax)</td>
+              <td><%= number_to_currency(purchase.grand_total) %></td>
+            </tr>
+            <tr>
+              <td>Round-off Price</td>
+              <td><%= number_to_currency(purchase.grand_total.round) %></td>
+            </tr>
+            <tr>
+              <td>Customer Paid Amount</td>
+              <td><%= number_to_currency(purchase.paid_amount) %></td>
+            </tr>
+            <tr>
+              <td>Balance Amount</td>
+              <td><%= number_to_currency(purchase.balance_amount) %></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>

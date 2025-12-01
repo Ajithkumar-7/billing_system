@@ -1,0 +1,43 @@
+<style>
+    tr, th, td {
+        border-collapse: collapse;
+        border-style: solid;
+        border-width: 1px;
+        text-align: center;
+    }
+</style>
+
+<h1>Products</h1>
+
+<%= link_to 'New Product', new_product_path %>
+
+<table style="width:100%; border-collapse: collapse; border-style: solid; border-width: 1px; margin-top: 20px;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Product ID</th>
+      <th>Available Stocks</th>
+      <th>Price per Unit</th>
+      <th>Tax Percentage</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td><%= product.name %></td>
+        <td><%= product.product_id %></td>
+        <td><%= product.available_stocks %></td>
+        <td><%= product.price_per_unit %></td>
+        <td><%= product.tax_percentage %></td>
+        <td>
+          <%= link_to 'Show', product_path(product) %> |
+          <%= link_to 'Edit', edit_product_path(product) %> |
+          <%= link_to 'Delete', product_path(product), method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table><br>
+
+<%= link_to 'New Bill', new_purchase_path %>
